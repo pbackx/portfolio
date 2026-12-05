@@ -251,6 +251,11 @@ public class Taxonomy
     private static final String USED_FOR_REBALANCING_PREFIX = "rebalancing-included:"; //$NON-NLS-1$
     private static final boolean USED_FOR_REBALANCING_DEFAULT_VALUE = true;
 
+    private static final String EQUAL_WEIGHT_SYNC_MODE_KEY = "rebalancing.autoSyncMode"; //$NON-NLS-1$
+    private static final String EQUAL_WEIGHT_SYNC_MODE_VALUE = "EQUAL_WEIGHT_SECURITIES"; //$NON-NLS-1$
+    private static final String EQUAL_WEIGHT_FILTER_ATTR_KEY = "rebalancing.filterAttributeUuid"; //$NON-NLS-1$
+    private static final String EQUAL_WEIGHT_ONLY_HELD_KEY = "rebalancing.onlyHeldShares"; //$NON-NLS-1$
+
     private static String getUsedForRebalancingKey(InvestmentVehicle investmentVehicle)
     {
         return USED_FOR_REBALANCING_PREFIX + investmentVehicle.getUUID();
@@ -268,5 +273,55 @@ public class Taxonomy
     public void setUsedForRebalancing(InvestmentVehicle investmentVehicle, boolean usedForRebalancing)
     {
         root.setData(getUsedForRebalancingKey(investmentVehicle), usedForRebalancing);
+    }
+
+    public boolean isEqualWeightRebalancing()
+    {
+        return root != null && EQUAL_WEIGHT_SYNC_MODE_VALUE.equals(root.getData(EQUAL_WEIGHT_SYNC_MODE_KEY));
+    }
+
+    public String getEqualWeightFilterAttributeUuid()
+    {
+        if (root == null)
+            return null;
+
+        Object value = root.getData(EQUAL_WEIGHT_FILTER_ATTR_KEY);
+        if (value instanceof String uuid && !uuid.isBlank())
+            return uuid;
+
+        return null;
+    }
+
+    public boolean isEqualWeightOnlyHeldShares()
+    {
+        if (root == null)
+            return true;
+
+        Object value = root.getData(EQUAL_WEIGHT_ONLY_HELD_KEY);
+        if (value instanceof Boolean b)
+            return b;
+
+        return true;
+    }
+
+    public void configureEqualWeightRebalancing(String filterAttributeUuid, boolean onlyHeldShares)
+    {
+        if (root == null)
+            throw new IllegalStateException("Taxonomy root node must not be null"); //$NON-NLS-1$
+
+        root.setData(EQUAL_WEIGHT_SYNC_MODE_KEY, EQUAL_WEIGHT_SYNC_MODE_VALUE);
+        root.setData(EQUAL_WEIGHT_FILTER_ATTR_KEY,
+                        filterAttributeUuid != null && !filterAttributeUuid.isBlank() ? filterAttributeUuid : null);
+        root.setData(EQUAL_WEIGHT_ONLY_HELD_KEY, Boolean.valueOf(onlyHeldShares));
+    }
+
+    public void clearEqualWeightRebalancing()
+    {
+        if (root == null)
+            return;
+
+        root.setData(EQUAL_WEIGHT_SYNC_MODE_KEY, null);
+        root.setData(EQUAL_WEIGHT_FILTER_ATTR_KEY, null);
+        root.setData(EQUAL_WEIGHT_ONLY_HELD_KEY, null);
     }
 }

@@ -58,6 +58,7 @@ import name.abuchen.portfolio.ui.editor.PortfolioPart;
 import name.abuchen.portfolio.ui.jobs.priceupdate.UpdatePricesJob;
 import name.abuchen.portfolio.ui.util.FormDataFactory;
 import name.abuchen.portfolio.ui.views.SecurityListView;
+import name.abuchen.portfolio.ui.views.taxonomy.EqualWeightTaxonomyDialog;
 import name.abuchen.portfolio.ui.views.taxonomy.TaxonomyView;
 import name.abuchen.portfolio.ui.wizards.search.SearchSecurityWizardDialog;
 import name.abuchen.portfolio.ui.wizards.security.EditSecurityDialog;
@@ -241,6 +242,12 @@ public class NewDomainElementHandler
         if (name == null || name.isEmpty())
             return;
 
+        if (dialog.isEqualWeightRebalancing())
+        {
+            EqualWeightTaxonomyDialog.createAndOpenTaxonomy(Display.getDefault().getActiveShell(), part, client, name);
+            return;
+        }
+
         Taxonomy taxonomy;
 
         final Optional<TaxonomyTemplate> template = dialog.getTemplate();
@@ -285,6 +292,7 @@ class TaxonomyCreationDialog extends Dialog
 {
     private String name = Messages.LabelNewTaxonomy;
     private TaxonomyTemplate template;
+    private boolean equalWeightRebalancing;
 
     public TaxonomyCreationDialog(Shell parentShell)
     {
@@ -299,6 +307,11 @@ class TaxonomyCreationDialog extends Dialog
     public Optional<TaxonomyTemplate> getTemplate()
     {
         return Optional.ofNullable(template);
+    }
+
+    public boolean isEqualWeightRebalancing()
+    {
+        return equalWeightRebalancing;
     }
 
     @Override
@@ -333,6 +346,7 @@ class TaxonomyCreationDialog extends Dialog
         none.setSelection(true);
         none.addSelectionListener(SelectionListener.widgetSelectedAdapter(e -> {
             template = null;
+            equalWeightRebalancing = false;
             text.setText(Messages.LabelNewTaxonomy);
         }));
 
@@ -342,9 +356,18 @@ class TaxonomyCreationDialog extends Dialog
             radio.setText(t.getName());
             radio.addSelectionListener(SelectionListener.widgetSelectedAdapter(e -> {
                 template = t;
+                equalWeightRebalancing = false;
                 text.setText(t.getName());
             }));
         }
+
+        Button equalWeight = new Button(group, SWT.RADIO);
+        equalWeight.setText(Messages.LabelEqualWeightTaxonomy);
+        equalWeight.addSelectionListener(SelectionListener.widgetSelectedAdapter(e -> {
+            template = null;
+            equalWeightRebalancing = true;
+            text.setText(Messages.LabelSingleStockRebalancingDefaultName);
+        }));
 
         FormDataFactory.startingWith(label).thenBelow(text).width(250).thenBelow(group, 10).right(text);
 

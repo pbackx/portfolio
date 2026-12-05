@@ -49,9 +49,11 @@ import com.google.common.base.Strings;
 
 import name.abuchen.portfolio.model.Classification;
 import name.abuchen.portfolio.model.Classification.Assignment;
+import name.abuchen.portfolio.model.EqualWeightTaxonomySynchronizer;
 import name.abuchen.portfolio.model.InvestmentVehicle;
 import name.abuchen.portfolio.model.Named;
 import name.abuchen.portfolio.model.Security;
+import name.abuchen.portfolio.model.Taxonomy;
 import name.abuchen.portfolio.money.CurrencyConverter;
 import name.abuchen.portfolio.money.ExchangeRate;
 import name.abuchen.portfolio.money.Values;
@@ -67,6 +69,7 @@ import name.abuchen.portfolio.ui.util.Colors;
 import name.abuchen.portfolio.ui.util.ContextMenu;
 import name.abuchen.portfolio.ui.util.SimpleAction;
 import name.abuchen.portfolio.ui.util.TreeViewerCSVExporter;
+import name.abuchen.portfolio.ui.util.swt.ActiveShell;
 import name.abuchen.portfolio.ui.util.viewers.Column;
 import name.abuchen.portfolio.ui.util.viewers.ColumnEditingSupport;
 import name.abuchen.portfolio.ui.util.viewers.ColumnEditingSupport.ModificationListener;
@@ -372,6 +375,24 @@ import name.abuchen.portfolio.util.TextUtil;
                         a -> doSortRecursively(getModel().getClassificationRootNode(), SortCriterion.ACTUAL)));
 
         manager.add(sorting);
+
+        manager.add(new Separator());
+
+        Taxonomy taxonomy = getModel().getTaxonomy();
+        if (taxonomy.isEqualWeightRebalancing())
+        {
+            manager.add(new SimpleAction(Messages.MenuUpdateEqualWeightTaxonomy, a -> {
+                var result = EqualWeightTaxonomySynchronizer.synchronize(getModel().getClient(), taxonomy);
+                if (result.changed())
+                {
+                    getModel().getClient().markDirty();
+                    part.activateView(TaxonomyView.class, taxonomy);
+                }
+            }));
+        }
+
+        manager.add(new SimpleAction(Messages.MenuConfigureEqualWeightTaxonomy, a -> EqualWeightTaxonomyDialog
+                        .configureAndSyncTaxonomy(ActiveShell.get(), part, getModel().getClient(), taxonomy)));
     }
 
     @Override

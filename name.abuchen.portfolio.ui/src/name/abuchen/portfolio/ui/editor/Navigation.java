@@ -59,6 +59,7 @@ import name.abuchen.portfolio.ui.views.dashboard.DashboardView;
 import name.abuchen.portfolio.ui.views.holdings.HoldingsPieChartView;
 import name.abuchen.portfolio.ui.views.payments.PaymentsView;
 import name.abuchen.portfolio.ui.views.settings.SettingsView;
+import name.abuchen.portfolio.ui.views.taxonomy.EqualWeightTaxonomyDialog;
 import name.abuchen.portfolio.ui.views.taxonomy.TaxonomyView;
 import name.abuchen.portfolio.ui.views.trades.TradeDetailsView;
 import name.abuchen.portfolio.ui.wizards.datatransfer.taxonomy.MultiTaxonomyImportWizard;
@@ -527,6 +528,10 @@ public final class Navigation
                     part.activateView(TaxonomyView.class, taxonomy);
                 }));
             }
+
+            manager.add(new SimpleAction(Messages.MenuCreateEqualWeightTaxonomy,
+                            a -> EqualWeightTaxonomyDialog.createAndOpenTaxonomy(ActiveShell.get(), part, client,
+                                            null)));
 
             manager.add(new Separator());
             manager.add(new SimpleAction(BundleMessages.getString(BundleMessages.Label.Command.importTaxonomy),

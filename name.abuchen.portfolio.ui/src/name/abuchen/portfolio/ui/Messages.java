@@ -707,6 +707,12 @@ public class Messages extends NLS
     public static String LabelEarningsTransactionList;
     public static String LabelEmptyDashboard;
     public static String LabelEmptyTaxonomy;
+    public static String LabelEqualWeightAllSecurities;
+    public static String LabelEqualWeightEnableAutomation;
+    public static String LabelEqualWeightFilterAttribute;
+    public static String LabelEqualWeightMatchingSecurities;
+    public static String LabelEqualWeightOnlyHeldShares;
+    public static String LabelEqualWeightTaxonomy;
     public static String LabelError;
     public static String LabelErrorNoHoldings;
     public static String LabelErrorNoTaxonomySelected;
@@ -928,6 +934,7 @@ public class Messages extends NLS
     public static String LabelShowOnlyOneYear;
     public static String LabelShowRawResponse;
     public static String LabelSiftingAssetClass;
+    public static String LabelSingleStockRebalancingDefaultName;
     public static String LabelSmallerSize;
     public static String LabelStartTyping;
     public static String LabelStatementOfAssets;
@@ -1032,6 +1039,7 @@ public class Messages extends NLS
     public static String MenuConfigureChart;
     public static String MenuConfigureCurrentDashboard;
     public static String MenuConfigureDashboards;
+    public static String MenuConfigureEqualWeightTaxonomy;
     public static String MenuConfigureRebalancingIndicator;
     public static String MenuConfigureView;
     public static String MenuConfirmDeleteAllTransactions;
@@ -1045,6 +1053,7 @@ public class Messages extends NLS
     public static String MenuCreateAccountOrTransaction;
     public static String MenuCreateAndManageClientFilter;
     public static String MenuCreateColumnConfig;
+    public static String MenuCreateEqualWeightTaxonomy;
     public static String MenuCreatePortfolioOrTransaction;
     public static String MenuCreateRemovalForDividendAction;
     public static String MenuDashboardColumnWidth;
@@ -1121,6 +1130,7 @@ public class Messages extends NLS
     public static String MenuTaxonomySortTreeBy;
     public static String MenuTaxonomyWeightFix;
     public static String MenuTransactionDelete;
+    public static String MenuUpdateEqualWeightTaxonomy;
     public static String MenuUpdatePricesForSelectedInstruments;
     public static String MenuUseDashboardDefaultReportingPeriod;
     public static String MessageDialogProviderAnswerKeep;
@@ -1133,6 +1143,7 @@ public class Messages extends NLS
     public static String MsgAuthenticationExpired;
     public static String MsgCheckMissingTickerSymbol;
     public static String MsgConfirmInstall;
+    public static String MsgConfirmReplaceEqualWeightClassifications;
     public static String MsgCreateTransactionsAutomaticallyUponOpening;
     public static String MsgDateIsInTheFuture;
     public static String MsgDateExIsAfterTheDate;
